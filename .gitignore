@@ -11,3 +11,6 @@ backoffice-shared/config.local.php
 # Backup DB lokal buat pindah laptop — data personal/dev, bukan source of truth
 # (source of truth schema ada di sql/, ini cuma snapshot data sekali pindah).
 /local-db-snapshot.sql
+
+# Foto produk hasil upload (backoffice-shared/image_upload.php) — data runtime.
+/backoffice/uploads/

@@ -40,14 +40,24 @@ lakuemas.com, kontak, transaksi demo split/merge/partial, dst) — gak perlu
 input ulang apa-apa.
 
 ### Cara B — Import dari schema kosong (fresh install)
-Kalau gak ada snapshot-nya, import file-file di `sql/` **urut sesuai nama
-(tanggal)** — urutan ini penting karena ada dependency FK antar migrasi:
+Kalau gak ada snapshot-nya, import file-file di `sql/` dengan urutan di bawah —
+urutan ini penting karena ada dependency FK antar migrasi:
 ```bash
 mysql -h 127.0.0.1 -u root -e "CREATE DATABASE wujud_erp_local CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-for f in sql/*.sql; do mysql -h 127.0.0.1 -u root wujud_erp_local < "$f"; done
+for f in sql/wujud-erp-schema-DEPLOY-READY.sql \
+         sql/2026-08-07-lakuemas-master-data.sql \
+         sql/2026-08-07-lakuemas-inventory.sql \
+         sql/2026-08-07-lakuemas-melting-retur.sql \
+         sql/2026-08-08-lakuemas-penawaran-po-penjualan.sql \
+         sql/2026-08-10-*.sql; do
+  mysql -h 127.0.0.1 -u root wujud_erp_local < "$f" || break
+done
 ```
-(Pastiin urutannya: `wujud-erp-schema-DEPLOY-READY.sql` → migrasi
-`2026-08-07-*` → `2026-08-08-*` → `2026-08-10-*`, alfabetis udah bener.)
+Jangan pakai `for f in sql/*.sql`: urutan alfabetis naruh
+`wujud-erp-schema-DEPLOY-READY.sql` paling akhir (huruf `w` setelah angka),
+dan `2026-08-07-lakuemas-inventory.sql` sebelum `...-master-data.sql`, padahal
+inventory butuh tabel `organizations` dan `locations` duluan. Hasilnya error
+`errno: 150 "Foreign key constraint is incorrectly formed"` di file pertama.
 
 Fresh install = database kosong, belum ada organisasi/user — lanjut daftar
 manual lewat `register.php` (jadi Owner organisasi baru otomatis).
