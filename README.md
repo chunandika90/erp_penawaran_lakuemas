@@ -4,6 +4,14 @@ Back-office ERP for a gold trading business: vendor quotations, purchase orders,
 
 ![Dashboard with sample data](docs/screenshots/dashboard.png)
 
+## At a glance
+
+- **What it is:** Back-office ERP for a gold trading business: vendor quotations, purchase orders, receiving of serialized gold items, stock and sales.
+- **Stack:** PHP 8 (no framework), MySQL, vanilla JS and CSS, Chart.js, JsBarcode.
+- **My role:** Built alone: business analysis with the users, data model, code, setup guide.
+- **How it was built:** 9 of 11 commits were made with Claude Code (Anthropic's AI coding agent) and carry its co-author tag. I set the requirements, then reviewed, tested and shipped each change.
+- **Period:** Aug – Nov 2026.
+
 ## What problem it solves
 
 A gold shop does not sell "10 units of SKU X". Every bar or piece of jewellery is a physical item with its own supplier certificate number and its own weight, and each one has a purchase cost that the shop needs to know when it is sold. Spreadsheets lose that link: which vendor offer a bar came from, which PO paid for it, where it sits now, and what margin it carried.
